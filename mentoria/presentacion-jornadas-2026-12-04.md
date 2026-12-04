@@ -51,6 +51,6 @@ Vie 04/12, bloque de las 21:00, cuarto y último grupo (~21:30). Meet: meet.goog
 ## Preguntas que nos pueden hacer
 
 - **¿Por qué grupos y no estudiantes?** Aprender se publica agregado; no hay base individual. Condiciona todo y lo decimos de entrada.
-- **¿Por qué regresión logística y no algo más potente?** Porque se explica: se ve qué aporta cada pista, y la pregunta era entender dónde se concentra el abandono, no exprimir la métrica. (No comparamos contra modelos más complejos: si lo preguntan, decirlo así.)
+- **¿Por qué regresión logística y no algo más potente?** Probamos también gradient boosting y no ganó: 0,73 contra 0,75 de la logística en el modelo principal, y 0,78 contra 0,80 con provincia y perfil juntos (`data/processed/resultados_experimentos.csv`). Con 1.174 grupos, la logística rinde igual o mejor y además se explica: se ve qué aporta cada pista.
 - **¿Cómo probarían la hipótesis de la carga del dato?** Comparar escuelas dentro de cada provincia y revisar los protocolos de registro de cada una antes de comparar entre provincias.
 - **¿Y la EPH?** La usamos en las primeras entregas, pero quedó afuera del modelo: es de 2025, se repite igual en toda la provincia y el proxy de abandono no funcionó.
