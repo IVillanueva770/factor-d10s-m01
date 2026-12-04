@@ -16,15 +16,24 @@ O sea: los 3 minutos son el resumen ejecutivo. El proceso completo entra en un b
 ## Versión final, repartida por partes (04/12, pedido de Ignacio)
 
 - **Jorge**
-  - **Quiénes somos y la pregunta**
-    - Somos El Factor D10S, nuestra mentora es Noelia Ferrero
+  - **La pregunta y lo que encontramos**
     - Queríamos saber dónde se concentra el abandono en la secundaria y si se puede ver venir
+    - Lo que encontramos: importa tanto lo que viven los chicos como la provincia donde está la escuela
+    - Y la diferencia entre provincias es tan grande que abre una pregunta: ¿es todo abandono real o también es cómo se registra?
   - **Las fuentes que juntamos**
-    - Pruebas Aprender 2024: las responde el estudiante, 540.000 chicos de 5to y 6to año (desempeño, hogar, si repitió, su escuela)
-    - Encuesta Permanente de Hogares del INDEC: pobreza e ingresos, pero por provincia
-    - Relevamiento Anual del Ministerio: lo completa la escuela, y de ahí sale quién abandonó (dejó sin pasarse a otra)
-    - Ninguna alcanza sola: Aprender no ve al que ya se fue, porque no fue a rendir
-    - La encuesta de hogares quedó afuera: era de otro año y repetía el mismo valor en toda la provincia
+    - Pruebas Aprender 2024: un cuestionario que completan los chicos de 5to y 6to año el día de la prueba, 540.000 estudiantes
+      - Nos dice cómo les fue en lengua y matemática, cómo es su casa (nivel socioeconómico, hasta dónde estudiaron la madre y el padre, si hay libros), si repitieron, si faltan, cómo es el clima en su escuela
+      - No nos dice quién abandonó: solo ve al que fue a rendir ese día
+      - Y no viene por estudiante sino resumida por grupo de escuelas (provincia, departamento, estatal o privada, ciudad o campo)
+    - Relevamiento Anual del Ministerio: un formulario que completa cada escuela todos los años
+      - Nos dice cuántos se inscribieron, cuántos pasaron de año, cuántos repitieron, cuántos se cambiaron de escuela y cuántos se fueron sin pasarse a otra, que es el abandono
+      - También cómo es el edificio: luz, internet, biblioteca
+      - No nos dice nada de los chicos: ni cómo les va ni cómo viven
+    - Encuesta Permanente de Hogares del INDEC: una encuesta a hogares de las ciudades grandes
+      - Nos dice ingresos, pobreza, hacinamiento, acceso a agua, hasta dónde estudiaron los adultos
+      - No nos dice nada de las escuelas, deja afuera las zonas rurales y solo sirve a nivel provincia: el mismo número para todos los departamentos
+      - Además era de 2025 y lo demás de 2024, así que en el modelo final quedó afuera
+    - Ninguna alcanza sola: una tiene el resultado (quién se fue) y la otra el contexto de los chicos; juntarlas es lo que nos deja hacer la pregunta
   - **Lo primero que vimos**
     - El rendimiento va de la mano del hogar y de si la escuela es estatal o privada, más que de si está en la ciudad o en el campo
 - **Ignacio**
