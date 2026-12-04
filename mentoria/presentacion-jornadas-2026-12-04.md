@@ -38,14 +38,15 @@ O sea: los 3 minutos son el resumen ejecutivo. El proceso completo entra en un b
     - El rendimiento va de la mano del hogar y de si la escuela es estatal o privada, más que de si está en la ciudad o en el campo
 - **Ignacio**
   - **El modelo**
-    - Armamos un modelo que aprende de ejemplos
-    - Con lo que cuentan los chicos acierta 3 de cada 4; con la provincia sola, lo mismo; juntas, 4 de cada 5
+    - Armamos un modelo que aprende de ejemplos: le mostramos grupos de escuelas de los que ya sabíamos si tenían abandono alto, para que aprenda el patrón (aprendizaje supervisado)
+    - Para medirlo: si le damos dos grupos, uno con abandono alto y otro no, ¿cuántas veces elige bien?
+    - Con lo que cuentan los chicos elige bien 3 de cada 4 veces; con la provincia sola, lo mismo; juntas, 4 de cada 5
     - O sea, la provincia trae algo que los chicos no cuentan
   - **Qué encontramos**
     - Misiones registra 15 veces más abandono que San Luis
     - Hipótesis: buena parte viene de cómo carga el dato cada provincia; el Ministerio dice que es comparable, por eso no es conclusión
     - Lo que acompaña al abandono: hogares pobres, madres sin primaria, haber repetido, escuela estatal; acompaña, no causa
-    - Donde el modelo no llega: estatales de ciudad y rurales
+    - Donde el modelo no llega: de los grupos con abandono alto, más o menos la mitad se le escapa, y casi todos son estatales de ciudad o rurales
   - **Qué proponemos**
     - Ir hacia una alerta temprana: anticipar con los datos de un año qué escuelas van a estar en riesgo al siguiente
     - Presupuesto para las estatales
