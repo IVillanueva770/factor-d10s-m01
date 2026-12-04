@@ -1,56 +1,71 @@
 # Jornadas de mentorías: los 3 minutos del M01-G01
 
-Vie 04/12, bloque de las 21:00, cuarto y último grupo (~21:30). Meet: meet.google.com/tcd-iina-xhj. Nos pregunta el M07-G02 (Mayorga, Gutierrez Rojas, Bordón). Sin soporte visual obligatorio: de qué trata, resultados y aprendizajes (Luis Biedma, Slack 01/12). Fuente de los datos: `video-final-regrabacion-2026-11-18.md` y el TP3 de este repo.
+Vie 04/12, bloque de las 21:00, cuarto y último grupo (~21:30). Meet: meet.google.com/tcd-iina-xhj. Presenta Ignacio (Jorge lo pidió; Pablo no puede a las 21). Nos pregunta el M07-G02 (Mayorga, Gutierrez Rojas, Bordón; mentor Octavio Santi Silva). Sin soporte visual obligatorio: de qué trata, resultados y aprendizajes (Luis Biedma, Slack 01/12).
+
+## Cómo se arma (lo que pidió Noelia)
+
+- **Hablarle a un funcionario, no a un técnico** (devolución del TP2, 09/09): "pasar de 'miren todo lo que pudimos analizar' a 'esto es lo que encontramos y esto es lo que vale la pena hacer'".
+- **Conclusiones primero.** El orden: problema, qué observamos, qué encontramos, qué significa, qué podríamos hacer. Recién después, cómo lo hicimos.
+- **Cada hallazgo con su fórmula:** dato, qué significa, qué hacer (feedback del video, noviembre).
+- **Sin jerga en el cuerpo.** Traducir, no borrar: "pipeline con contratos" pasa a "procesamos los datos en pasos separados, con controles en cada uno". Lo técnico va al anexo, que acá son los 7 minutos de preguntas.
+- **Limitaciones dichas, no escondidas:** "genera confianza en el análisis".
+- **Hipótesis, nunca "sospecha"** (feedback del video).
+
+O sea: los 3 minutos son el resumen ejecutivo. El proceso completo entra en un bloque corto y traducido; el detalle sale en las preguntas.
 
 ## Esqueleto (~3 min)
 
-**1. La pregunta (20 s)**
-- Somos El Factor D10S, mentora Noelia Ferrero.
-- Pregunta: dónde se concentra el abandono en la secundaria argentina, y si se puede ver venir.
-- Todo con datos públicos.
+**1. El hallazgo, de entrada (25 s)**
+- Cruzamos datos de 540.000 estudiantes de secundaria con el registro de quién abandonó en sus escuelas.
+- Encontramos que para saber dónde hay más abandono importa tanto lo que viven los chicos como la provincia donde está la escuela.
+- Y la diferencia entre provincias es tan grande que abre una pregunta: ¿es todo abandono real, o también es cómo se registra?
 
-**2. Los datos (30 s)**
-- Dos fuentes que no dicen lo mismo.
-- Aprender 2024: la responde el estudiante (hogar, repitencia, escuela).
-- Relevamiento Anual: la completa la escuela, y de ahí sale el abandono (salidas sin pase).
-- Aprender no ve el abandono: solo ve al que fue a rendir. Por eso hubo que cruzarlas.
-- Quedaron 1.174 grupos de escuelas (provincia, departamento, estatal o privada, urbana o rural).
+**2. El problema y qué miramos (30 s)**
+- Abandono: chicos que dejan la escuela sin pasarse a otra, en los dos últimos años.
+- Dos fuentes que se complementan: Aprender, lo que cuentan los chicos (su casa, si repitieron, su escuela); y el Relevamiento Anual, lo que registra la escuela (quién se fue).
+- Ninguna alcanza sola: Aprender no ve al que ya se fue, porque no fue a rendir.
 
-**3. El modelo y la sorpresa (45 s)**
-- Regresión logística, aprendizaje supervisado: aprende de grupos de los que ya sabíamos si tenían abandono alto.
-- Le dimos dos pistas por separado.
-- Lo que cuentan los chicos: acierta 3 de cada 4.
-- Solo la provincia: también 3 de cada 4.
-- Juntas, 4 de cada 5. O sea, la provincia trae algo que los chicos no cuentan.
-
-**4. Qué encontramos (45 s)**
-- Misiones registra unas 15 veces más abandono que San Luis.
-- Nuestra hipótesis: buena parte de esa diferencia viene de cómo carga el dato cada provincia (ej. Buenos Aires: el modelo marca escuelas que deberían tener más abandono del que figura).
-- Es hipótesis, no conclusión: el Ministerio dice que el dato es comparable.
-- Lo que acompaña al abandono: hogares más pobres, madres sin primaria completa, haber repetido, escuela estatal. Ya está documentado; acompaña, no causa.
+**3. Qué encontramos: dato y qué significa (50 s)**
+- Armamos un modelo que aprende de ejemplos. Con lo que cuentan los chicos acierta 3 de cada 4; con la provincia sola, lo mismo; juntando las dos, 4 de cada 5. Significa que la provincia trae algo que los chicos no cuentan.
+- Misiones registra 15 veces más abandono que San Luis. Nuestra hipótesis: buena parte viene de cómo carga el dato cada provincia. El Ministerio dice que es comparable; por eso es hipótesis, no conclusión.
+- Lo que acompaña al abandono: hogares pobres, madres sin primaria completa, haber repetido, escuela estatal. Ya está documentado; acompaña, no causa, y sirve para saber dónde mirar.
 - Donde el modelo no llega: estatales de ciudad y rurales.
 
-**5. Para qué sirve y qué nos llevamos (40 s)**
-- Hacia una alerta temprana: con los datos de un año, anticipar qué escuelas van a estar en riesgo al siguiente.
-- Tres acciones: presupuesto para las estatales, acompañamiento socioeducativo más allá de lo académico, y unificar cómo registra cada provincia.
-- Aprendizaje 1: entender qué mide cada fuente antes de modelar (Aprender no ve al que se fue).
-- Aprendizaje 2: un modelo también sirve para auditar el dato, no solo para predecir.
-- Cierre: con datos que ya existen se puede llegar antes. Antes del tiempo suplementario.
+**4. Qué proponemos (30 s)**
+- Ir hacia una alerta temprana: con los datos de un año, anticipar qué escuelas van a estar en riesgo al siguiente.
+- Presupuesto y calidad en las estatales.
+- Acompañamiento socioeducativo, más allá de lo académico.
+- Unificar cómo registra cada provincia, antes de compararlas.
+
+**5. Cómo lo hicimos, en una pasada (30 s)**
+- Procesamos los datos en pasos separados, con controles en cada uno, y cualquiera puede repetirlo y llegar a los mismos números.
+- No borramos los casos raros: caen en las escuelas chicas y rurales, que son las de más riesgo. Los marcamos.
+- Comparamos el modelo contra reglas simples y contra uno más complejo, que no ganó.
+- Y descartamos lo que no servía: un indicador de abandono armado con la encuesta de hogares no medía nada, y lo cambiamos por el registro real.
+
+**6. Qué nos llevamos (15 s)**
+- Entender qué mide cada dato antes de modelar.
+- Un modelo también sirve para auditar el dato, no solo para predecir.
+- Con datos que ya existen se puede llegar antes. Antes del tiempo suplementario.
+
+Si te pasás de 3:15: el bloque 5 baja a dos bullets (pasos con controles; descartamos lo que no medía). Lo demás sale en las preguntas.
 
 ## Datos duros (por si te trabás)
 
 | Qué | Dato |
 |---|---|
-| Base | 1.174 grupos de escuelas; 540.040 estudiantes; 24 jurisdicciones. "Abandono alto" = el cuarto de grupos con más abandono |
-| Aciertos | Solo Aprender 0,75; solo provincia 0,75; juntas 0,80 (AUC: de dos grupos, elige bien el de abandono alto) |
+| Base | 1.174 grupos de escuelas; 540.040 estudiantes; 24 jurisdicciones. "Abandono alto" = el cuarto de grupos con más abandono (1,74% o más; 294 grupos) |
+| Aciertos (AUC) | Solo Aprender 0,75; solo provincia 0,75; juntas 0,80. Boosting 0,73 (no ganó). Provincias nunca vistas: 0,68 contra 0,65 de la regla simple |
 | Provincias | Salidas sin pase sobre inscriptos, dos últimos años: San Luis 0,26%, Misiones 3,89%; media nacional 0,99% |
 | Buenos Aires | 22 grupos con abandono alto; el modelo detecta 1 y marca otros 17 que el registro da como bajos |
 | Donde no llega | De 294 grupos con abandono alto no marca 156: 72 estatales de ciudad, 76 rurales |
 | Rendimiento | Estatal urbana 62% debajo del básico en matemática vs privada urbana 38% |
+| Lo que no sirvió | Proxy de abandono con la EPH: +0,16 contra el desempeño. EPH en el modelo: 0,751 contra 0,752. Edificio: 0,76 contra 0,75. Modelo por provincia: unos 12 casos por provincia, no alcanza |
 
 ## Preguntas que nos pueden hacer
 
-- **¿Por qué grupos y no estudiantes?** Aprender se publica agregado; no hay base individual. Condiciona todo y lo decimos de entrada.
-- **¿Por qué regresión logística y no algo más potente?** Probamos también gradient boosting y no ganó: 0,73 contra 0,75 de la logística en el modelo principal, y 0,78 contra 0,80 con provincia y perfil juntos (`data/processed/resultados_experimentos.csv`). Con 1.174 grupos, la logística rinde igual o mejor y además se explica: se ve qué aporta cada pista.
-- **¿Cómo probarían la hipótesis de la carga del dato?** Comparar escuelas dentro de cada provincia y revisar los protocolos de registro de cada una antes de comparar entre provincias.
-- **¿Y la EPH?** La usamos en las primeras entregas, pero quedó afuera del modelo: es de 2025, se repite igual en toda la provincia y el proxy de abandono no funcionó.
+- **¿Por qué grupos y no estudiantes?** Aprender se publica agregado; no hay base individual.
+- **¿Por qué ese modelo y no algo más potente?** Probamos gradient boosting y no ganó: 0,73 contra 0,75 de la logística, y 0,78 contra 0,80 con provincia y perfil (`data/processed/resultados_experimentos.csv`). La logística rinde igual o mejor y se explica.
+- **¿Cómo probarían la hipótesis del registro?** Comparar escuelas dentro de cada provincia y revisar cómo registra cada una antes de comparar entre provincias.
+- **¿Y la EPH?** Quedó afuera del modelo: es de 2025, repite el mismo valor en toda la provincia y el indicador de abandono armado con ella no funcionó.
+- **¿Qué fue lo más difícil?** Entender qué mide cada fuente: el archivo "2024" del Relevamiento trae el ciclo 2023, y Aprender no ve al que ya abandonó (por eso las inasistencias daban al revés).
