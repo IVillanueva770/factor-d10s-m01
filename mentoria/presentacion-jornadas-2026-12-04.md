@@ -13,30 +13,39 @@ Vie 04/12, bloque de las 21:00, cuarto y último grupo (~21:30). Meet: meet.goog
 
 O sea: los 3 minutos son el resumen ejecutivo. El proceso completo entra en un bloque corto y traducido; el detalle sale en las preguntas.
 
-## Versión final, repartida (04/12, pedido de Ignacio: solo bullets, Jorge e Ignacio)
+## Versión final, repartida por partes (04/12, pedido de Ignacio)
 
 - **Jorge**
-  - Somos El Factor D10S, nuestra mentora es Noelia Ferrero
-  - La pregunta: dónde se concentra el abandono en la secundaria y si se puede ver venir
-  - Arrancamos juntando tres fuentes públicas
-  - Pruebas Aprender 2024: las responde el estudiante, 540.000 chicos de 5to y 6to año (desempeño, hogar, si repitió, su escuela)
-  - Encuesta Permanente de Hogares del INDEC: pobreza e ingresos, pero por provincia
-  - Relevamiento Anual del Ministerio: lo completa la escuela, y de ahí sale quién abandonó (dejó sin pasarse a otra)
-  - Ninguna alcanza sola: Aprender no ve al que ya se fue, porque no fue a rendir
-  - La encuesta de hogares quedó afuera: era de otro año y repetía el mismo valor en toda la provincia
-  - Lo primero que vimos: el rendimiento va de la mano del hogar y de si la escuela es estatal o privada, más que de si está en la ciudad o en el campo
+  - **Quiénes somos y la pregunta**
+    - Somos El Factor D10S, nuestra mentora es Noelia Ferrero
+    - Queríamos saber dónde se concentra el abandono en la secundaria y si se puede ver venir
+  - **Las fuentes que juntamos**
+    - Pruebas Aprender 2024: las responde el estudiante, 540.000 chicos de 5to y 6to año (desempeño, hogar, si repitió, su escuela)
+    - Encuesta Permanente de Hogares del INDEC: pobreza e ingresos, pero por provincia
+    - Relevamiento Anual del Ministerio: lo completa la escuela, y de ahí sale quién abandonó (dejó sin pasarse a otra)
+    - Ninguna alcanza sola: Aprender no ve al que ya se fue, porque no fue a rendir
+    - La encuesta de hogares quedó afuera: era de otro año y repetía el mismo valor en toda la provincia
+  - **Lo primero que vimos**
+    - El rendimiento va de la mano del hogar y de si la escuela es estatal o privada, más que de si está en la ciudad o en el campo
 - **Ignacio**
-  - Después armamos un modelo que aprende de ejemplos
-  - Con lo que cuentan los chicos acierta 3 de cada 4; con la provincia sola, lo mismo; juntas, 4 de cada 5
-  - O sea, la provincia trae algo que los chicos no cuentan
-  - Misiones registra 15 veces más abandono que San Luis
-  - Hipótesis: buena parte viene de cómo carga el dato cada provincia; el Ministerio dice que es comparable, por eso no es conclusión
-  - Lo que acompaña al abandono: hogares pobres, madres sin primaria, haber repetido, escuela estatal; acompaña, no causa
-  - Donde el modelo no llega: estatales de ciudad y rurales
-  - Propuesta: ir hacia una alerta temprana, anticipar con los datos de un año qué escuelas van a estar en riesgo al siguiente
-  - Tres acciones: presupuesto para estatales, acompañamiento socioeducativo, unificar cómo registra cada provincia
-  - Lo que nos llevamos: entender qué mide cada dato antes de modelar, y que un modelo también sirve para auditar el dato
-  - Con datos que ya existen se puede llegar antes, antes del tiempo suplementario
+  - **El modelo**
+    - Armamos un modelo que aprende de ejemplos
+    - Con lo que cuentan los chicos acierta 3 de cada 4; con la provincia sola, lo mismo; juntas, 4 de cada 5
+    - O sea, la provincia trae algo que los chicos no cuentan
+  - **Qué encontramos**
+    - Misiones registra 15 veces más abandono que San Luis
+    - Hipótesis: buena parte viene de cómo carga el dato cada provincia; el Ministerio dice que es comparable, por eso no es conclusión
+    - Lo que acompaña al abandono: hogares pobres, madres sin primaria, haber repetido, escuela estatal; acompaña, no causa
+    - Donde el modelo no llega: estatales de ciudad y rurales
+  - **Qué proponemos**
+    - Ir hacia una alerta temprana: anticipar con los datos de un año qué escuelas van a estar en riesgo al siguiente
+    - Presupuesto para las estatales
+    - Acompañamiento socioeducativo, más allá de lo académico
+    - Unificar cómo registra cada provincia
+  - **Qué nos llevamos**
+    - Entender qué mide cada dato antes de modelar
+    - Un modelo también sirve para auditar el dato
+    - Con datos que ya existen se puede llegar antes, antes del tiempo suplementario
 
 ## Esqueleto anterior (~3 min, una sola voz)
 
