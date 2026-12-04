@@ -13,49 +13,47 @@ Vie 04/12, bloque de las 21:00, cuarto y último grupo (~21:30). Meet: meet.goog
 
 O sea: los 3 minutos son el resumen ejecutivo. El proceso completo entra en un bloque corto y traducido; el detalle sale en las preguntas.
 
-## Versión final, repartida por partes (04/12, pedido de Ignacio)
+## Versión final, 3 minutos (04/12 ~20:30)
 
 - **Jorge**
   - **La pregunta y lo que encontramos**
     - Queríamos saber dónde se concentra el abandono en la secundaria y si se puede ver venir
-    - Lo que encontramos: importa tanto lo que viven los chicos como la provincia donde está la escuela
-    - Y la diferencia entre provincias es tan grande que abre una pregunta: ¿es todo abandono real o también es cómo se registra?
-  - **Las fuentes que juntamos**
-    - Pruebas Aprender 2024: un cuestionario que completan los chicos de 5to y 6to año el día de la prueba, 540.000 estudiantes
-      - Nos dice cómo les fue en lengua y matemática, cómo es su casa (nivel socioeconómico, hasta dónde estudiaron la madre y el padre, si hay libros), si repitieron, si faltan, cómo es el clima en su escuela
-      - No nos dice quién abandonó: solo ve al que fue a rendir ese día
-      - Y no viene por estudiante sino resumida por grupo de escuelas (provincia, departamento, estatal o privada, ciudad o campo)
-    - Relevamiento Anual del Ministerio: un formulario que completa cada escuela todos los años
-      - Nos dice cuántos se inscribieron, cuántos pasaron de año, cuántos repitieron, cuántos se cambiaron de escuela y cuántos se fueron sin pasarse a otra, que es el abandono
-      - También cómo es el edificio: luz, internet, biblioteca
-      - No nos dice nada de los chicos: ni cómo les va ni cómo viven
-    - Encuesta Permanente de Hogares del INDEC: una encuesta a hogares de las ciudades grandes
-      - Nos dice ingresos, pobreza, hacinamiento, acceso a agua, hasta dónde estudiaron los adultos
-      - No nos dice nada de las escuelas, deja afuera las zonas rurales y solo sirve a nivel provincia: el mismo número para todos los departamentos
-      - Además era de 2025 y lo demás de 2024, así que en el modelo final quedó afuera
-    - Ninguna alcanza sola: una tiene el resultado (quién se fue) y la otra el contexto de los chicos; juntarlas es lo que nos deja hacer la pregunta
+    - Encontramos que importa tanto lo que viven los chicos como la provincia donde está la escuela
+    - Y que las diferencias entre provincias son tan grandes que abren una pregunta: ¿es todo abandono real o también es cómo se registra?
+  - **Las fuentes**
+    - Aprender 2024: lo que cuentan 540.000 chicos de 5to y 6to año (cómo les fue, cómo es su casa, si repitieron); no ve al que ya abandonó, porque no fue a rendir
+    - Relevamiento Anual: lo que informa cada escuela (cuántos se inscribieron, cuántos pasaron, cuántos se fueron sin pasarse a otra, que es el abandono); no dice nada de los chicos
+    - Encuesta de Hogares del INDEC: ingresos y pobreza, pero un solo número por provincia; la usamos al principio y quedó afuera del modelo
+    - Las cruzamos por provincia, departamento, tipo de escuela y ciudad o campo, y pegaron el 100% de los grupos
+    - "Abandono alto" es el cuarto de grupos con más chicos que se fueron sin pasarse a otra escuela
   - **Lo primero que vimos**
-    - El rendimiento va de la mano del hogar y de si la escuela es estatal o privada, más que de si está en la ciudad o en el campo
+    - Donde hay más ingreso les va mejor en matemática, y pesa más si la escuela es estatal o privada que si está en la ciudad o en el campo
 - **Ignacio**
   - **El modelo**
-    - Armamos un modelo que aprende de ejemplos: le mostramos grupos de escuelas de los que ya sabíamos si tenían abandono alto, para que aprenda el patrón (aprendizaje supervisado)
-    - Para medirlo: si le damos dos grupos, uno con abandono alto y otro no, ¿cuántas veces elige bien?
-    - Con lo que cuentan los chicos elige bien 3 de cada 4 veces; con la provincia sola, lo mismo; juntas, 4 de cada 5
+    - Armamos un modelo que aprende de ejemplos, lo que se llama aprendizaje supervisado
+    - La prueba: le damos dos grupos de escuelas, uno con mucho abandono y otro con poco, y tiene que adivinar cuál es cuál
+    - Con lo que cuentan los chicos acierta 3 de cada 4 veces; con la provincia sola, lo mismo; juntando las dos, 4 de cada 5
     - O sea, la provincia trae algo que los chicos no cuentan
   - **Qué encontramos**
-    - Misiones registra 15 veces más abandono que San Luis
-    - Hipótesis: buena parte viene de cómo carga el dato cada provincia; el Ministerio dice que es comparable, por eso no es conclusión
-    - Lo que acompaña al abandono: hogares pobres, madres sin primaria, haber repetido, escuela estatal; acompaña, no causa
-    - Donde el modelo no llega: de los grupos con abandono alto, más o menos la mitad se le escapa, y casi todos son estatales de ciudad o rurales
+    - Misiones registra 15 veces más abandono que San Luis; nuestra hipótesis es que buena parte viene de cómo carga el dato cada provincia
+    - Lo que acompaña al abandono: hogares pobres, madres que no terminaron la primaria, haber repetido, escuela estatal
+    - Van juntos, pero no prueba que uno cause lo otro: la escuela estatal no causa el abandono, recibe a los chicos más pobres; y coincide con lo que ya dice la investigación en Argentina
+    - Dónde no llega: más o menos la mitad de los grupos con abandono alto se le escapa
+    - Son estatales de ciudad, que son muchas y muy parecidas entre sí, y rurales, que son grupos chicos donde un solo chico que se va mueve la tasa, y probablemente con datos más flojos
+    - Ahí el modelo no alcanza y hay que mirar de más cerca
   - **Qué proponemos**
-    - Ir hacia una alerta temprana: anticipar con los datos de un año qué escuelas van a estar en riesgo al siguiente
-    - Presupuesto para las estatales
-    - Acompañamiento socioeducativo, más allá de lo académico
-    - Unificar cómo registra cada provincia
-  - **Qué nos llevamos**
-    - Entender qué mide cada dato antes de modelar
-    - Un modelo también sirve para auditar el dato
+    - Ir hacia una alerta temprana: con los datos de un año, anticipar qué escuelas van a estar en riesgo al siguiente
+    - Presupuesto para las estatales, acompañamiento socioeducativo y unificar cómo registra cada provincia
+  - **Para cerrar**
+    - Trabajamos con grupos de escuelas porque Aprender no se publica escuela por escuela
+    - El 19 de noviembre la Corte Suprema, por el pedido de un padre de Salta, ordenó entregar los resultados de Aprender de cada escuela salteña de 2016 y 2017, cuidando los datos de chicos y docentes
+    - Dijo que para negar información el Estado tiene que mostrar un daño concreto, no un riesgo genérico
+    - Importa porque con datos por escuela la alerta podría llegar a cada escuela, no a un grupo
     - Con datos que ya existen se puede llegar antes, antes del tiempo suplementario
+
+Si se pasan de 3:15: Jorge corta la línea de la Encuesta de Hogares y la del cruce; Ignacio corta "van juntos, pero no prueba..." (queda para las preguntas).
+
+Fuente del cierre: La Nación, 21/11/2026, "De la inquietud familiar a la Justicia: el padre que logró que por primera vez se publiquen..." (Rafael Argañaraz Olivero; Corte Suprema, causa FSA 517/2019/CS1, fallo del 19/11/2026, mayoría con disidencia de Rosenkrantz; confirma lo ordenado por la Cámara Federal de Salta).
 
 ## Esqueleto anterior (~3 min, una sola voz)
 
