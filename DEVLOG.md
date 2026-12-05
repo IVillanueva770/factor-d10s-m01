@@ -9,7 +9,7 @@ Repo único para las tres entregas de la mentoría (abandono escolar, mentora No
 - [x] TP3: entregado en el aula el 14/10 (commit `f14c657`)
 - [ ] Correr `--verificar` completo y actualizar `pipeline/MANIFIESTO.json` (se cortó el 09/10 por falta de RAM)
 - [ ] Relevamiento 2025 (ciclo 2024) cuando se publique, para sacar el desfase de un año
-- [ ] Video final (venció el 07/11, Noelia estira): parte de Ignacio (TP3, diapos 25 a 27) enviada al grupo el 09/11; falta el compilado de Pablo y subirlo al aula
+- [x] Video final entregado; jornadas de mentorías del 04/12: presentado y mentoría APROBADA
 
 ## Decisiones de Arquitectura
 
@@ -18,6 +18,11 @@ Repo único para las tres entregas de la mentoría (abandono escolar, mentora No
 - TP3: cada variante de modelado es una entrada de `EXPERIMENTOS` en `pipeline/modelado.py`, evaluada con la misma partición y las mismas métricas; no hay un script por variante.
 
 ## Sesiones
+
+### [2026-12-04] - Sesión 4 (jornadas de mentorías)
+**Hecho:** horario y emparejamientos sacados de la planilla de Luis Biedma (presentamos el 04/12 bloque 21:00; preguntamos al M17-G01 el 05/12 bloque 10:00; nos pregunta el M07-G02). Video del M17-G01 (detector de ofertas hoteleras) transcripto y preguntas armadas. Guion de 3 minutos repartido entre Jorge e Ignacio en `mentoria/presentacion-jornadas-2026-12-04.md`, con la estructura que pidió Noelia (conclusiones primero, sin jerga, dato y qué significa), datos duros y preguntas probables. Presentaron Ignacio y Jorge; **mentoría aprobada**. Pablo pregunta al M17-G01 el sábado.
+**Problemas encontrados:** al armar las respuestas dije que no habíamos comparado contra un modelo más complejo; los resultados muestran que sí (boosting 0,73 contra 0,75 de la logística). Corregido contra `data/processed/resultados_experimentos.csv` antes de la exposición.
+**Ideas:** el fallo de la Corte Suprema del 19/11/2026 (Aprender por escuela en Salta, 2016 y 2017) abre la puerta a una alerta temprana a nivel escuela y no de grupo; se usó como cierre.
 
 ### [2026-10-14] - Sesión 3 (TP3, iteración del PDF con Ignacio)
 **Hecho:** tres tandas de correcciones de Ignacio al PDF (encabezado propio con integrantes, términos explicados al usarlos, 2 decimales, más aire, figuras legibles, una fuente por afirmación, sin nota técnica ni rutas). Dos agentes de contexto limpio: uno reabrió las 6 fuentes (corrigió autora Orlicki, E., la institución de Aprender 2024 y las fechas s/f) y otro leyó el PDF como la mentora y como alguien que decide (15 críticas). Notebook alineado con el PDF. Publicado `dfe76cb`.
