@@ -162,6 +162,7 @@ Un ejemplo de por qué importa: una prueba "desde GitHub" daba verde y no probab
 
 | Si tenés... | Mirá |
 |---|---|
+| 2 minutos | El [resumen de una página, tipo paper](pagina/El_Factor_D10S_resumen.pdf) |
 | 5 minutos | Este README y el [resumen del TP3 en PDF](entregas/03-machine-learning/TP3_Resumen_El_Factor_D10S.pdf) (5 páginas, escrito para alguien que decide, no para un técnico) |
 | 30 minutos | El [notebook del TP3 en Colab](https://colab.research.google.com/github/IVillanueva770/factor-d10s-m01/blob/master/entregas/03-machine-learning/TP3_Machine_Learning_El_Factor_D10S.ipynb): se ejecuta entero y baja los datos solo |
 | Interés en el diseño | [`DECISIONES-TP3.md`](entregas/03-machine-learning/DECISIONES-TP3.md), [`FUENTES-TP3.md`](entregas/03-machine-learning/FUENTES-TP3.md) y [`docs/PIPELINE.md`](docs/PIPELINE.md) |
@@ -183,6 +184,7 @@ data/
 figuras/      Los gráficos en PNG
 exploracion/  Los scripts de medición que justificaron las decisiones del TP1
 mentoria/     Material recibido de la mentoría y la exposición final
+pagina/       La página de una pantalla y el resumen de una hoja tipo paper
 ```
 
 ### Correr el pipeline

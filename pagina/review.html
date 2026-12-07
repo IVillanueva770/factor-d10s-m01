@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El Factor D10S, resumen</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:9mm 11mm 8mm}
+*{box-sizing:border-box}
+html,body{margin:0;color:#14202b;font:8pt/1.29 "Source Serif 4",Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font:800 17pt/1.08 Archivo,sans-serif;letter-spacing:-.01em;margin:0 0 4px}
+h2{font:800 9.2pt/1.2 Archivo,sans-serif;margin:5px 0 2px;color:#0f2436}
+p{margin:0 0 4px;text-align:justify;hyphens:auto}
+.by{font:400 8.4pt/1.35 Archivo,sans-serif;color:#33495a;margin-bottom:6px}
+.by b{font-weight:600;color:#14202b}
+.top{border-top:3px solid #75aadb;padding-top:6px}
+.abs{background:#eaf3fb;border-left:3px solid #75aadb;padding:5px 8px;margin:3px 0 5px}
+.abs p{margin:0}
+.abs b{font-family:Archivo,sans-serif}
+.cols{column-count:2;column-gap:7mm}
+.keep{break-inside:avoid}
+table{border-collapse:collapse;width:100%;font:7.6pt/1.3 Archivo,sans-serif;margin:3px 0 5px}
+th,td{text-align:left;padding:2px 4px 2px 0;border-bottom:.5pt solid #cfdbe5;vertical-align:top}
+th{font-weight:600;color:#4a6072}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.best td{font-weight:600;color:#c41f30}
+.fig{font:7pt/1 Archivo,sans-serif;margin:3px 0 2px}
+.row{display:grid;grid-template-columns:22mm 1fr 9mm;align-items:center;gap:2mm;height:2.45mm}
+.tr{position:relative;height:1.6mm}
+.br{position:absolute;left:0;top:0;bottom:0;background:#75aadb}
+.mean{position:absolute;top:-.7mm;bottom:-.7mm;border-left:.6pt dashed #4a6072}
+.row.hot{color:#c41f30;font-weight:600}
+.row.hot .br{background:#c41f30}
+.v{text-align:right;font-variant-numeric:tabular-nums}
+.cap{font:7.2pt/1.3 Archivo,sans-serif;color:#4a6072;margin:3px 0 6px}
+ul{margin:0 0 4px;padding-left:11px}
+li{margin:0 0 2px}
+.refs{font:6.7pt/1.28 Archivo,sans-serif;color:#33495a}
+.refs p{text-align:left;margin:0 0 2px}
+a{color:inherit;text-decoration:none}
+.foot{margin-top:5px;padding-top:4px;border-top:.5pt solid #cfdbe5;font:7pt/1.3 Archivo,sans-serif;color:#4a6072;display:flex;justify-content:space-between;gap:8px}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>El Factor D10S: perfiles asociados al abandono en la secundaria argentina a partir de datos públicos</h1>
+<div class="by"><b>Ignacio Villanueva</b>, Pablo Micheli y Jorge Luis Mira · Mentora: Noelia Ferrero · Diplomatura en Ciencia de Datos, FAMAF, Universidad Nacional de Córdoba, 2026</div>
+</div>
+
+<div class="abs"><p><b>Resumen.</b> Ninguna base pública argentina informa a la vez quién abandona la escuela y cómo vive. Integramos las Pruebas Aprender 2024 (540.040 estudiantes de 5to y 6to año, lo que cuentan los chicos) con el Relevamiento Anual del Ministerio de Educación (lo que registra cada escuela, incluidas las salidas sin pase) a nivel de grupos de escuelas, con un cruce del 100% (1.174 de 1.174 grupos). Una regresión logística ordena el riesgo de abandono alto con un AUC de 0,75 usando solo el perfil de los estudiantes o solo la provincia, y de 0,80 usando ambos: cada fuente aporta información que la otra no tiene. La tasa registrada varía 15 veces entre provincias, lo que sugiere que parte de la señal proviene de cómo registra cada jurisdicción. El trabajo propone avanzar hacia una alerta temprana y unificar el registro entre provincias.</p></div>
+
+<div class="cols">
+<h2>1. Problema y datos</h2>
+<p>Aprender solo observa a quien se presentó a rendir: el estudiante que ya abandonó es invisible. Como se publica agregado, la unidad de análisis es el grupo <i>provincia, departamento, sector de gestión y ámbito</i>.</p>
+<table class="keep">
+<thead><tr><th>Fuente</th><th>Aporta</th><th>No aporta</th></tr></thead>
+<tbody>
+<tr><td>Aprender 2024</td><td>Perfil y hogar del estudiante</td><td>Quién abandonó</td></tr>
+<tr><td>Relevamiento Anual</td><td>Salidas sin pase, edificio</td><td>Nada del estudiante</td></tr>
+<tr><td>EPH (INDEC)</td><td>Ingresos, por provincia</td><td>Escuelas, lo rural</td></tr>
+</tbody>
+</table>
+<p>La EPH aportó contexto en las primeras etapas (ingreso provincial y desempeño en matemática: r = -0,82, 24 jurisdicciones) y quedó fuera del modelo: otro año, un valor por provincia y sin mejora.</p>
+
+<h2>2. Método</h2>
+<p><b>Variable objetivo.</b> Tasa de salidas sin pase sobre matrícula inicial en los dos últimos años de la secundaria (comparables entre provincias de 5 y 6 años de duración). Media nacional: 0,99%. Se define <i>abandono alto</i> como el cuartil superior (1,74% o más; 294 grupos).</p>
+<p><b>Modelo y validación.</b> Regresión logística evaluada con validación cruzada estratificada y, como prueba más exigente, dejando fuera provincias enteras. Toda variante se compara contra reglas simples con la misma partición. Luego, k-medias sobre los grupos de riesgo bajo.</p>
+<p><b>Reproducibilidad.</b> Fuentes fijadas por hash, corridas duplicadas con comparación SHA-256, unos 80 tests de invariantes y cifras generadas desde el código.</p>
+
+<h2>3. Resultados</h2>
+<table class="keep">
+<thead><tr><th>Información disponible</th><th class="n">AUC</th></tr></thead>
+<tbody>
+<tr><td>Azar</td><td class="n">0,50</td></tr>
+<tr><td>Regla: sector de gestión y ámbito</td><td class="n">0,66</td></tr>
+<tr><td>Regla: provincia</td><td class="n">0,75</td></tr>
+<tr><td>Logística: perfil de los estudiantes</td><td class="n">0,75</td></tr>
+<tr><td>Gradient boosting: perfil</td><td class="n">0,73</td></tr>
+<tr class="best"><td>Logística: perfil y provincia</td><td class="n">0,80</td></tr>
+<tr><td>Logística en provincias no vistas (regla: 0,65)</td><td class="n">0,68</td></tr>
+</tbody>
+</table>
+<div class="keep">
+<div class="fig" id="prov"></div>
+<p class="cap">Figura 1. Salidas sin pase por provincia, dos últimos años. Punteada: media nacional (0,99%). En rojo, Salta.</p>
+</div>
+<p>Las asociaciones con el abandono (hogares de menor nivel socioeconómico, madres sin primaria completa, repitencia y gestión estatal) coinciden con la literatura argentina y se interpretan como asociación, no causalidad. En Buenos Aires el modelo señala 17 grupos de perfil de riesgo alto que el registro informa como bajos: hipótesis de diferencias de registro, no separable del abandono real con estos datos.</p>
+
+<h2>4. Lo que no funcionó</h2>
+<ul>
+<li>Un indicador de abandono construido con la EPH casi no se relacionaba con el desempeño (+0,16): se reemplazó por el registro escolar.</li>
+<li>Gradient boosting no superó a la logística; sumar datos del edificio (0,76) o de la EPH (0,751) no cambió los resultados.</li>
+<li>Modelos por provincia: unos 12 casos positivos por jurisdicción, insuficientes. Definir el corte dentro de cada provincia empeoró el AUC (0,66).</li>
+<li>Las inasistencias se asociaban al revés por sesgo de selección: quien más falta ya no está en la prueba.</li>
+</ul>
+
+<h2>5. Limitaciones</h2>
+<p>Predictores y resultado son del mismo período: el modelo describe perfiles asociados, todavía no anticipa el año siguiente. El archivo 2024 del Relevamiento informa el ciclo 2023. Solo el 53% de los grupos de abandono alto repite al año siguiente. El modelo detecta cerca de la mitad de esos grupos; los no detectados se concentran en estatales urbanas y rurales.</p>
+
+<h2>6. Implicancias</h2>
+<p>Se propone avanzar hacia una alerta temprana, focalizar presupuesto y acompañamiento socioeducativo en la gestión estatal y unificar el registro de salidas sin pase. El principal límite fue la agregación de Aprender. El 19/11/2026 la Corte Suprema (causa FSA 517/2019/CS1) ordenó entregar los resultados de Aprender 2016 y 2017 por establecimiento en Salta, al exigir al Estado acreditar un daño concreto para restringir información pública. Con datos por escuela, una alerta como la propuesta podría llegar a cada establecimiento.</p>
+
+<div class="refs"><h2>Referencias</h2><p>Secretaría de Educación (2025), Pruebas Aprender 2024, secundaria, datos.gob.ar · Ministerio de Educación, Relevamiento Anual, vía agus476/radar-trayectorias-educativas-argentinas (commit 1bbaa58) · INDEC, EPH 3T 2025 · Origlia, G. (21/11/2026), La Nación · Oieni, A. (23/11/2026), El Tribuno.</p><p><b>Código, datos y notebook:</b> github.com/IVillanueva770/factor-d10s-m01 · Mentoría M01 aprobada, diciembre de 2026.</p></div>
+</div>
+
+
+<script>
+{
+const prov=[["Misiones",3.89],["Salta",2.96],["Chaco",2.85],["Santa Fe",2.71],["Formosa",2.56],["Entre Ríos",1.65],["San Juan",1.61],["Tierra del Fuego",1.41],["Catamarca",1.37],["Santa Cruz",1.22],["La Rioja",1.19],["Corrientes",1.08],["Sgo. del Estero",0.96],["Jujuy",0.91],["Córdoba",0.90],["Tucumán",0.86],["Chubut",0.83],["Río Negro",0.77],["La Pampa",0.72],["Neuquén",0.59],["Mendoza",0.44],["CABA",0.35],["Buenos Aires",0.32],["San Luis",0.26]];
+const f=v=>v.toFixed(2).replace(".",",");
+document.getElementById("prov").innerHTML=prov.map(([n,v])=>`<div class="row${n==="Salta"?" hot":""}"><span>${n}</span><span class="tr"><span class="br" style="width:${v/4*100}%"></span><span class="mean" style="left:${0.99/4*100}%"></span></span><span class="v">${f(v)}%</span></div>`).join("");
+}
+</script>
+</body>
+</html>
