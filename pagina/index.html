@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Factor D10S</title>
+<meta name="claude:search" content="Página de una pantalla que presenta un proyecto de ciencia de datos sobre abandono escolar en la secundaria argentina, hecho con datos públicos. Muestra la tasa de abandono por provincia, cómo rinde el modelo contra reglas simples, qué no funcionó y un fallo judicial sobre resultados de evaluaciones por escuela. Estilo de ficha de proyecto o caso de portfolio, con fondo celeste y marcas en rojo de corrector.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: un caso de portfolio para TECHO y LinkedIn, claro y sobrio
+   IDEA la hoja corregida de un boletín escolar: celeste del guardapolvo y la bandera, marcas en rojo de corrector sobre lo que importa
+   PICTURE las 24 provincias ordenadas por abandono registrado, con Salta marcada en rojo
+   COLOUR celeste #75aadb dominante en la primera banda, blanco, tinta azul profunda, rojo corrector #d62839 de acento
+   TYPE Archivo 800 para títulos, Archivo 400 y 600 para texto
+   LAYOUT laptop: título y cifras arriba a lo ancho, gráfico de provincias debajo en dos columnas de filas; teléfono: título, gráfico en una columna, cifras */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1822);--ink:light-dark(#0f2436,#e8f1f8);--soft:light-dark(#4a6072,#a9bccb);--cel:light-dark(#75aadb,#1d3c57);--celink:light-dark(#0b2133,#eaf4fc);--celsoft:light-dark(#d9e9f6,#16304a);--red:light-dark(#d62839,#ff6b78);--line:light-dark(#d6e1ea,#24384a);--panel:light-dark(#f4f8fb,#122331)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
+p{margin:0 0 12px;max-width:68ch}
+.top{background:var(--cel);color:var(--celink)}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.4;margin-top:14px;max-width:46ch}
+.hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:color-mix(in srgb,var(--celink) 25%,transparent);border:2px solid color-mix(in srgb,var(--celink) 25%,transparent)}
+.kpi{background:var(--cel);padding:12px 14px}
+.kpi b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px}
+.chart{margin-top:clamp(24px,3vw,40px);background:var(--bg);color:var(--ink);padding:clamp(16px,2.4vw,28px);border-radius:4px}
+.chart h3{font-size:20px;font-weight:800;margin:0 0 4px;line-height:1.2}
+.chart .sub{color:var(--soft);font-size:14px;margin:0 0 14px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(12,auto);grid-auto-flow:column;column-gap:clamp(20px,4vw,48px)}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;align-items:center;gap:8px;height:24px;font-size:14px}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tr{position:relative;height:12px}
+.row .br{position:absolute;inset:0 auto 0 0;background:var(--cel);border-radius:0 2px 2px 0}
+.row .mean{position:absolute;top:-6px;bottom:-6px;width:0;border-left:1.5px dashed var(--soft)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.hot .nm,.row.hot .v{color:var(--red);font-weight:600}
+.row.hot .br{background:var(--red)}
+.note{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft);margin-top:12px}
+.note i{display:inline-block;width:14px;height:0;border-top:1.5px dashed var(--soft);vertical-align:middle;margin-right:6px}
+.pen{color:var(--red);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.src2{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.src{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;align-items:stretch}
+.card{border:1.5px solid var(--line);background:var(--panel);padding:16px;border-radius:4px}
+.card h4{margin:0 0 6px;font-size:18px;font-weight:800}
+.card .y{color:var(--ink);font-size:15px;margin:0 0 6px}
+.card .n{color:var(--soft);font-size:15px;margin:0}
+.card .n b{color:var(--red);font-weight:600}
+.join{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 10px;text-align:center;font-size:13px;color:var(--soft)}
+.join b{font-size:22px;font-weight:800;color:var(--ink);white-space:nowrap}
+.join .ln{width:100%;min-width:28px;border-top:2px solid var(--ink);margin:6px 0}
+.key{margin-top:12px;font-size:15px;color:var(--soft)}
+.auc{display:grid;gap:10px;margin-top:6px}
+.ar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.ar .tr{height:22px;background:var(--panel);border-left:2px solid var(--ink);position:relative}
+.ar .br{position:absolute;inset:0 auto 0 0;background:var(--cel)}
+.ar.best .br{background:var(--red)}
+.ar.best{font-weight:600}
+.ar .v{text-align:right;font-variant-numeric:tabular-nums}
+.ar.rule .br{background:color-mix(in srgb,var(--soft) 45%,transparent)}
+.scale{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:10px;font-size:13px;color:var(--soft)}
+.scale div:nth-child(2){display:flex;justify-content:space-between}
+.alt{background:var(--celsoft)}
+.tl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.tl li{position:relative;padding:18px 14px 0 0;font-size:15px}
+.tl li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.tl li.last::before{background:var(--red);border-color:var(--red)}
+.tl b{display:block;font-size:17px;font-weight:800;margin-bottom:4px}
+.tl li.last b{color:var(--red)}
+.why{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.why p{font-size:16px}
+.why strong{display:block;font-size:18px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600;width:38%}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:4px;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--red);border-color:var(--red);color:#fff}
+.foot{border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.foot p{max-width:none}
+@media(max-width:900px){.hd{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.rows{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.two{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--ink);margin-left:8px}.tl li{padding:0 0 18px 20px}.tl li::before{top:2px;left:-9px}}
+@media(max-width:600px){.src{grid-template-columns:minmax(0,1fr)}.join{flex-direction:row;gap:10px;padding:10px 0}.join .ln{width:28px;border-top:0;border-left:2px solid var(--ink);height:28px;min-width:0}.ar,.scale{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;font-size:14px}.row{grid-template-columns:8.5em minmax(0,1fr) 3.4em}table{font-size:14px}td:first-child{width:40%}}
+@media(prefers-reduced-motion:no-preference){.br{transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<div class="hd">
+<div>
+<h1>El Factor D10S</h1>
+<p class="lead">¿Se puede ver venir el abandono en la secundaria argentina con los datos públicos que ya existen? Cruzamos lo que contaron 540.040 estudiantes con lo que registraron sus escuelas, y entrenamos un modelo para reconocer dónde se concentra.</p>
+</div>
+<div class="kpis">
+<div class="kpi"><b>540.040</b><span>estudiantes de 5to y 6to año</span></div>
+<div class="kpi"><b>100%</b><span>de los grupos cruzados entre fuentes</span></div>
+<div class="kpi"><b>0,80</b><span>AUC del modelo, contra 0,75 de la mejor regla simple</span></div>
+<div class="kpi"><b>15 veces</b><span>más abandono registrado en Misiones que en San Luis</span></div>
+</div>
+</div>
+
+<div class="chart">
+<h3>De 0,26% en San Luis a 3,89% en Misiones: la tasa se multiplica por 15 entre provincias</h3>
+<p class="sub">Estudiantes que dejaron la escuela sin pasarse a otra, sobre los inscriptos, en los dos últimos años de la secundaria. Relevamiento Anual del Ministerio de Educación.</p>
+<div class="rows" id="prov"></div>
+<div class="note"><span><i></i>media nacional 0,99%</span><span class="pen">Salta, 2,96%: la segunda más alta, y la provincia del fallo de la Corte de más abajo</span></div>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap two src2">
+<div>
+<h2>Ninguna fuente alcanza sola</h2>
+<p>Las Pruebas Aprender describen a los chicos, pero no ven al que ya abandonó: no fue a rendir. El Relevamiento Anual cuenta quién se fue, pero no dice nada de cómo vive. Juntarlas es lo que permite hacer la pregunta.</p>
+<p class="key">Cada fila es un grupo de escuelas (provincia, departamento, estatal o privada, ciudad o campo), porque Aprender se publica solo agregado. La encuesta de hogares del INDEC se usó como contexto y quedó fuera del modelo: era de otro año y daba un solo valor por provincia.</p>
+</div>
+<div class="src">
+<div class="card">
+<h4>Pruebas Aprender 2024</h4>
+<p class="y">Lo cuenta el estudiante: cómo le fue en lengua y matemática, cómo es su casa, si repitió, si falta.</p>
+<p class="n"><b>No ve</b> al que ya se fue.</p>
+</div>
+<div class="join"><span class="ln"></span><b>1.174 de 1.174</b>grupos cruzados<span class="ln"></span></div>
+<div class="card">
+<h4>Relevamiento Anual</h4>
+<p class="y">Lo informa la escuela: inscriptos, promovidos, pases y salidas sin pase, que es el abandono.</p>
+<p class="n"><b>No dice nada</b> de los chicos.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap two">
+<div>
+<h2>Los chicos y la provincia dicen cosas distintas</h2>
+<p>La prueba: le damos al modelo dos grupos de escuelas, uno con abandono alto y otro sin, y vemos cuántas veces le pone más riesgo al que corresponde (AUC). 0,50 es tirar una moneda.</p>
+<p>Por separado, lo que cuentan los chicos y la provincia aciertan 3 de cada 4 veces. Juntos, 4 de cada 5: si dijeran lo mismo, juntarlos no sumaría nada.</p>
+<p><span class="pen">Hipótesis, no conclusión:</span> parte de la distancia entre provincias puede venir de cómo registra cada una, y no solo de cuántos chicos se van.</p>
+</div>
+<div>
+<div class="auc" id="auc"></div>
+<div class="scale" style="margin-top:8px"><div></div><div><span>0,50 azar</span><span>1 perfecto</span></div><div></div></div>
+<p class="key">Probado en provincias que el modelo nunca vio, baja a 0,68 y sigue por encima de la regla simple (0,65). Encuentra alrededor de la mitad de los grupos con abandono alto: los que se le escapan son, sobre todo, estatales de ciudad y rurales. Sirve para saber dónde mirar.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Por qué importa ahora: Aprender, escuela por escuela</h2>
+<p>Trabajamos con grupos de escuelas porque Aprender no se publica por establecimiento. En noviembre de 2026 eso empezó a cambiar.</p>
+<ol class="tl">
+<li><b>2017</b>Un padre salteño, Rafael Argañaraz Olivero, pide al Ministerio los resultados de Aprender por escuela. Se los niegan por confidencialidad y secreto estadístico.</li>
+<li><b>Primera instancia</b>El Juzgado Federal de Salta rechaza el amparo.</li>
+<li><b>Cámara Federal de Salta</b>Revoca y ordena entregar los informes de cada establecimiento, preservando los datos de estudiantes y docentes.</li>
+<li class="last"><b>19 de noviembre de 2026</b>La Corte Suprema confirma: el Estado debe entregar Aprender y Enseñar 2016 y 2017 de cada escuela de Salta. Causa FSA 517/2019/CS1.</li>
+</ol>
+<div class="why">
+<p><strong>El argumento</strong>Para negar información pública el Estado tiene que mostrar un daño concreto; el riesgo genérico de rankings o estigmatización no alcanza.</p>
+<p><strong>El alcance</strong>Cubre Salta, 2016 y 2017. Es un precedente, no un dato que ya esté disponible para todo el país ni para Aprender 2024.</p>
+<p><strong>La conexión</strong>Con resultados por escuela, una alerta temprana como la que proponemos podría llegar a cada escuela, y no a un grupo de escuelas.</p>
+</div>
+<p class="key">Fuentes: <a href="https://www.lanacion.com.ar/sociedad/de-la-inquietud-familiar-a-la-justicia-el-padre-que-logro-que-por-primera-vez-se-publiquen-los-nid21112026/">La Nación, 21/11/2026</a> y <a href="https://www.eltribuno.com/salta/2026-11-23-0-58-0-salta-abre-un-precedente-en-el-derecho-a-conocer-el-desempeno-de-todas-las-escuelas">El Tribuno, 23/11/2026</a>.</p>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap two">
+<div>
+<h2>Lo que probamos y no funcionó</h2>
+<p>Vale tanto como los resultados. Cada intento está medido con la misma partición y las mismas métricas, y documentado en el repositorio.</p>
+<h2 style="margin-top:28px">Qué proponemos</h2>
+<p><strong>Una alerta temprana:</strong> con los datos de un año, anticipar qué escuelas van a estar en riesgo al siguiente.</p>
+<p><strong>Presupuesto y acompañamiento socioeducativo</strong> donde se concentra el riesgo, en las estatales.</p>
+<p><strong>Unificar cómo registra cada provincia</strong> las salidas sin pase, antes de compararlas.</p>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th>Intento</th><th>Qué pasó</th></tr></thead>
+<tbody id="fail"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>Cómo está hecho</h2>
+<p>Un solo pipeline para las tres entregas, de la descarga de las fuentes al informe. Cada corrida se repite dos veces y se comparan las huellas (SHA-256) de las salidas; unos 80 tests convierten cada afirmación sobre los datos en una verificación; los números del texto se leen del código, nunca se tipean.</p>
+<p>Los problemas de calidad se marcaron en lugar de borrarse, porque caen sobre las escuelas chicas y rurales, que son las de más riesgo.</p>
+<div class="links">
+<a class="btn main" href="https://github.com/IVillanueva770/factor-d10s-m01">Ver el repositorio</a>
+<a class="btn" href="https://colab.research.google.com/github/IVillanueva770/factor-d10s-m01/blob/master/entregas/03-machine-learning/TP3_Machine_Learning_El_Factor_D10S.ipynb">Abrir el notebook en Colab</a>
+</div>
+</div>
+<div>
+<h2>El contexto</h2>
+<p>Proyecto aplicado de la <a href="https://diplodatos.famaf.unc.edu.ar/">Diplomatura en Ciencia de Datos de FAMAF</a>, Universidad Nacional de Córdoba, edición 2026: tres entregas (dataset, exploración y curación, aprendizaje automático), un video final y una exposición en las jornadas de mentorías. La mentoría quedó aprobada en diciembre de 2026.</p>
+<p>Grupo M01-G01: Pablo Micheli, Jorge Luis Mira e Ignacio Villanueva. Mentora: Noelia Ferrero.</p>
+</div>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">
+<p>Datos: Pruebas Aprender 2024 (Secretaría de Educación), Relevamiento Anual (Ministerio de Educación) y Encuesta Permanente de Hogares (INDEC), todos públicos.</p>
+</div>
+</footer>
+
+<script>
+{
+const prov=[["Misiones",3.89],["Salta",2.96],["Chaco",2.85],["Santa Fe",2.71],["Formosa",2.56],["Entre Ríos",1.65],["San Juan",1.61],["Tierra del Fuego",1.41],["Catamarca",1.37],["Santa Cruz",1.22],["La Rioja",1.19],["Corrientes",1.08],["Santiago del Estero",0.96],["Jujuy",0.91],["Córdoba",0.90],["Tucumán",0.86],["Chubut",0.83],["Río Negro",0.77],["La Pampa",0.72],["Neuquén",0.59],["Mendoza",0.44],["CABA",0.35],["Buenos Aires",0.32],["San Luis",0.26]];
+const max=4,mean=0.99;
+const fmt=v=>v.toFixed(2).replace(".",",");
+document.getElementById("prov").innerHTML=prov.map(([n,v])=>`<div class="row${n==="Salta"?" hot":""}"><span class="nm" title="${n}">${n}</span><span class="tr"><span class="br" style="width:${v/max*100}%"></span><span class="mean" style="left:${mean/max*100}%"></span></span><span class="v">${fmt(v)}%</span></div>`).join("");
+const auc=[["Modelo: los chicos y la provincia",0.80,"best"],["Modelo: lo que cuentan los chicos",0.75,""],["Modelo más complejo, mismos datos",0.73,""],["Regla: la provincia",0.75,"rule"],["Regla: estatal o privada, ciudad o campo",0.66,"rule"]];
+document.getElementById("auc").innerHTML=auc.map(([n,v,c])=>`<div class="ar ${c}"><span>${n}</span><span class="tr"><span class="br" style="width:${(v-0.5)/0.5*100}%"></span></span><span class="v">${fmt(v)}</span></div>`).join("");
+const fail=[["Medir el abandono con la encuesta de hogares","Casi no se relacionaba con el desempeño (+0,16). No medía nada: lo reemplazamos por el registro de las escuelas"],["Un modelo más complejo (gradient boosting)","No le ganó a la regresión logística: 0,73 contra 0,75. Nos quedamos con el que se explica"],["Sumar los datos del edificio","Casi nada: 0,76 contra 0,75"],["Un modelo por provincia","Unos 12 casos de abandono alto por provincia: no alcanza para entrenar ni evaluar"],["Definir el abandono alto dentro de cada provincia","Peor (0,66): le saca al modelo la información de la provincia"],["Usar las faltas como señal de riesgo","Daban al revés: el que más falta ya no está en la prueba"]];
+document.getElementById("fail").innerHTML=fail.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
