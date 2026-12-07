@@ -1,6 +1,6 @@
 # Jornadas de mentorías: los 3 minutos del M01-G01
 
-Vie 04/12, bloque de las 21:00, cuarto y último grupo (~21:30). Meet: meet.google.com/tcd-iina-xhj. Presenta Ignacio (Jorge lo pidió; Pablo no puede a las 21). Nos pregunta el M07-G02 (Mayorga, Gutierrez Rojas, Bordón; mentor Octavio Santi Silva). Sin soporte visual obligatorio: de qué trata, resultados y aprendizajes (Luis Biedma, Slack 01/12).
+Vie 04/12, bloque de las 21:00, cuarto y último grupo (~21:30). Meet: meet.google.com/tcd-iina-xhj. Presenta Ignacio (Jorge lo pidió; Pablo no puede a las 21). Nos pregunta el M07-G02. Sin soporte visual obligatorio: de qué trata, resultados y aprendizajes (Luis Biedma, Slack 01/12).
 
 ## Cómo se arma (lo que pidió Noelia)
 

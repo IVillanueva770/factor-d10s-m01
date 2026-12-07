@@ -1,5 +1,7 @@
 # Para el equipo: cómo está armado esto y cómo seguir
 
+> **Nota (diciembre de 2026):** este documento se escribió en agosto, durante el TP1, y queda como registro de ese momento. Los scripts que menciona en `src/` hoy viven en `pipeline/` (mapa actualizado en `docs/PIPELINE.md`) y en `exploracion/`. El estado final del proyecto está en el `README.md`.
+
 Este documento es para que puedan retomar el trabajo sin tener que reconstruir
 el razonamiento. Está el paso a paso, por qué se decidió cada cosa, y qué queda
 por hacer.
