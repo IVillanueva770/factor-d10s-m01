@@ -213,7 +213,7 @@ Una devoluci처n de la mentora marc처 la forma de todo lo que se comunic처 despu�
 
 Grupo M01-G01: **Pablo Micheli, Jorge Luis Mira e Ignacio Villanueva**. Mentora: **Noelia Ferrero**.
 
-El repositorio, el pipeline y el modelado del TP3 los construy처 Ignacio Villanueva.
+El repositorio, el pipeline y el modelado del TP3 los construy처 Ignacio Villanueva. Las diapositivas y el montaje del video final los hizo Pablo Micheli, y la exposici처n en las jornadas la dieron Jorge Luis Mira e Ignacio Villanueva.
 
 ## Fuentes y referencias
 
